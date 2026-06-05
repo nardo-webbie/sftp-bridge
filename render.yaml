@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: sftp-bridge
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: SFTP_HOST
+        sync: false
+      - key: SFTP_PORT
+        value: "22"
+      - key: SFTP_USER
+        sync: false
+      - key: SFTP_PASSWORD
+        sync: false
+      - key: SFTP_INBOX
+        value: /inbox
+      - key: SFTP_PROCESSED
+        value: /processed
+      - key: GAS_WEBHOOK_URL
+        sync: false
+      - key: BRIDGE_SECRET
+        generateValue: true
+      - key: ENABLE_POLLING
+        value: "false"
